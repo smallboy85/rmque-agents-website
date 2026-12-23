@@ -1,0 +1,17 @@
+# Dedicated Cloudflare tunnel for the RM Que AI AutoBots platform marketing site.
+# Isolated from the solar site tunnel so restarting/edging this one
+# can never disturb solar.rmqueonlinebusiness.com or the 8020 mini app link.
+#
+#  agents.rmqueonlinebusiness.com  ->  http://127.0.0.1:8091  (static site only)
+#
+# The DNS CNAME for agents.rmqueonlinebusiness.com is managed by this tunnel
+# (created 2026-12-17 via `cloudflared tunnel route dns`).
+tunnel: d7689703-d3d0-492a-93df-bdc48d207635
+credentials-file: /Users/rogelioquevedo/.cloudflared/d7689703-d3d0-492a-93df-bdc48d207635.json
+# QUIC (UDP) flaps on this network ("failed to accept QUIC stream: Application
+# error 0x0 (remote)" since 2026-12-18) — force TCP-based http2 transport.
+protocol: http2
+ingress:
+  - hostname: agents.rmqueonlinebusiness.com
+    service: http://127.0.0.1:8091
+  - service: http_status:404

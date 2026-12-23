@@ -1,0 +1,164 @@
+<!doctype html>
+<!-- Tandem creatives — Sofia + Johnny "Front Office Tandem" (PH market).
+     Rendered to PNG via render_creatives.js (Playwright element screenshots).
+     Sizes: LinkedIn 1200×627 · Facebook 1200×630 · Instagram 1080×1350 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tandem creatives</title>
+<style>
+  body { margin: 0; background: #05080e; font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  /* CLI rendering: file.html#linkedin shows ONLY that card at viewport origin */
+  body:has(.card:target) .card:not(:target) { display: none; }
+  .card {
+    position: relative; overflow: hidden; box-sizing: border-box; color: #eef5fc;
+    background:
+      radial-gradient(1.6px 1.6px at 12% 18%, rgba(255,255,255,.85) 45%, transparent 55%),
+      radial-gradient(1.2px 1.2px at 32% 62%, rgba(255,255,255,.55) 45%, transparent 55%),
+      radial-gradient(2px 2px at 57% 24%, rgba(255,255,255,.7) 45%, transparent 55%),
+      radial-gradient(1.3px 1.3px at 74% 58%, rgba(255,255,255,.5) 45%, transparent 55%),
+      radial-gradient(1.7px 1.7px at 88% 14%, rgba(255,255,255,.75) 45%, transparent 55%),
+      radial-gradient(1.1px 1.1px at 44% 84%, rgba(255,255,255,.45) 45%, transparent 55%),
+      radial-gradient(1.5px 1.5px at 8% 74%, rgba(255,255,255,.6) 45%, transparent 55%),
+      radial-gradient(1.4px 1.4px at 66% 88%, rgba(255,255,255,.5) 45%, transparent 55%),
+      radial-gradient(2.2px 2.2px at 93% 76%, rgba(255,255,255,.8) 45%, transparent 55%),
+      radial-gradient(ellipse 90% 70% at 78% 8%, rgba(68,204,255,.16), transparent 55%),
+      radial-gradient(ellipse 80% 65% at 10% 92%, rgba(123,92,255,.17), transparent 55%),
+      linear-gradient(160deg, #081020 0%, #05080e 100%);
+  }
+  .pill { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; letter-spacing: .12em; font-size: 15px; color: #ffd700; border: 1px solid rgba(255,215,0,.4); background: rgba(255,215,0,.08); border-radius: 999px; padding: 9px 18px; }
+  .pill .dot { width: 9px; height: 9px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 10px #4ade80; }
+  h1 { margin: 0; font-weight: 900; letter-spacing: -.015em; }
+  .glow-cyan { color: #7ce4ff; text-shadow: 0 0 26px rgba(68,204,255,.55); }
+  .glow-gold { color: #ffd700; text-shadow: 0 0 26px rgba(255,183,71,.5); }
+  .chips { display: flex; gap: 12px; flex-wrap: wrap; }
+  .chip { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 19px; color: #dbeafe; border: 1px solid #24344a; background: rgba(15,23,34,.85); border-radius: 12px; padding: 12px 18px; }
+  .chip b { color: #ffd700; }
+  .bottombar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 14px; padding: 18px 44px; border-top: 1px solid rgba(36,52,74,.9); background: rgba(5,8,14,.72); font-weight: 700; font-size: 17px; color: #9fb6c9; }
+  .brandlock { display: flex; align-items: center; gap: 10px; color: #eef5fc; font-weight: 800; letter-spacing: .06em; }
+  .brandlock img { width: 30px; height: 30px; border-radius: 8px; }
+  .cta { display: inline-flex; align-items: center; gap: 8px; font-weight: 900; color: #1a1200; background: linear-gradient(90deg, #ffd700, #ffb347); border-radius: 999px; padding: 10px 20px; font-size: 17px; box-shadow: 0 0 22px rgba(255,183,71,.35); }
+  .flowcard { border: 1px solid #24344a; background: rgba(15,23,34,.82); border-radius: 18px; padding: 26px 28px; box-shadow: 0 18px 44px rgba(0,0,0,.45); }
+  .fstep { display: flex; gap: 16px; align-items: flex-start; position: relative; padding-bottom: 22px; }
+  .fstep:last-child { padding-bottom: 0; }
+  .fstep::before { content: ""; position: absolute; left: 23px; top: 46px; bottom: 2px; width: 2px; background: linear-gradient(180deg, rgba(68,204,255,.5), rgba(123,92,255,.5)); }
+  .fstep:last-child::before { display: none; }
+  .fico { flex: 0 0 46px; width: 46px; height: 46px; display: grid; place-items: center; font-size: 23px; border-radius: 13px; background: rgba(68,204,255,.1); border: 1px solid rgba(68,204,255,.35); }
+  .fstep.gold .fico { background: rgba(255,215,0,.1); border-color: rgba(255,215,0,.4); }
+  .fstep.violet .fico { background: rgba(123,92,255,.12); border-color: rgba(123,92,255,.45); }
+  .fstep.green .fico { background: rgba(74,222,128,.1); border-color: rgba(74,222,128,.4); }
+  .fstep h3 { margin: 0 0 3px; font-size: 19px; font-weight: 800; }
+  .fstep p { margin: 0; font-size: 15px; color: #9fb6c9; line-height: 1.35; }
+
+  /* ── LinkedIn 1200×627 ─────────────────────────────── */
+  #linkedin { width: 1200px; height: 627px; padding: 46px 44px 66px; display: flex; gap: 40px; }
+  #linkedin .copy { flex: 1 1 auto; display: flex; flex-direction: column; gap: 20px; }
+  #linkedin h1 { font-size: 56px; line-height: 1.04; }
+  #linkedin .sub { margin: 0; font-size: 21px; line-height: 1.45; color: #c7d7e6; max-width: 600px; }
+  #linkedin .sub b { color: #ffd700; }
+  #linkedin .visual { flex: 0 0 380px; display: grid; place-items: center; }
+  #linkedin .flowcard { width: 380px; }
+
+  /* ── Facebook 1200×630 ─────────────────────────────── */
+  #facebook { width: 1200px; height: 630px; padding: 48px 52px 72px; display: flex; flex-direction: column; gap: 22px; }
+  #facebook h1 { font-size: 66px; line-height: 1.02; }
+  #facebook .sub { margin: 0; font-size: 23px; line-height: 1.5; color: #c7d7e6; max-width: 940px; }
+  #facebook .sub b { color: #ffd700; }
+
+  /* ── Instagram 1080×1350 ───────────────────────────── */
+  #instagram { width: 1080px; height: 1350px; padding: 64px 60px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 30px; }
+  #instagram .top { display: flex; align-items: center; gap: 14px; }
+  #instagram .top img { width: 58px; height: 58px; border-radius: 50%; border: 2px solid rgba(255,215,0,.55); }
+  #instagram .top span { font-weight: 800; letter-spacing: .1em; font-size: 17px; color: #9fb6c9; }
+  #instagram h1 { font-size: 88px; line-height: 1.0; }
+  #instagram h1 .row { display: block; }
+  #instagram .tandem-tag { font-size: 26px; font-weight: 800; color: #c7d7e6; letter-spacing: .04em; }
+  #instagram .advs { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 840px; margin-top: 6px; }
+  #instagram .adv { display: flex; align-items: center; gap: 20px; text-align: left; border: 1px solid #24344a; background: rgba(15,23,34,.85); border-radius: 18px; padding: 20px 26px; }
+  #instagram .adv .ico { flex: 0 0 58px; width: 58px; height: 58px; display: grid; place-items: center; font-size: 29px; border-radius: 16px; background: rgba(68,204,255,.1); border: 1px solid rgba(68,204,255,.35); }
+  #instagram .adv:nth-child(2) .ico { background: rgba(255,215,0,.1); border-color: rgba(255,215,0,.4); }
+  #instagram .adv:nth-child(3) .ico { background: rgba(123,92,255,.12); border-color: rgba(123,92,255,.45); }
+  #instagram .adv:nth-child(4) .ico { background: rgba(74,222,128,.1); border-color: rgba(74,222,128,.4); }
+  #instagram .adv div { font-size: 25px; font-weight: 800; line-height: 1.25; }
+  #instagram .adv small { display: block; font-size: 18px; font-weight: 600; color: #9fb6c9; margin-top: 3px; }
+  #instagram .price { font-size: 22px; font-weight: 900; letter-spacing: .14em; color: #ffd700; border: 1.5px solid rgba(255,215,0,.45); border-radius: 999px; padding: 12px 30px; background: rgba(255,215,0,.07); }
+  #instagram .cta { font-size: 26px; padding: 18px 42px; box-shadow: 0 0 34px rgba(255,183,71,.45); }
+  #instagram .site { font-size: 19px; font-weight: 700; color: #9fb6c9; letter-spacing: .05em; }
+</style>
+</head>
+<body>
+
+<!-- ═══ LINKEDIN 1200×627 ═══ -->
+<div class="card" id="linkedin">
+  <div class="copy">
+    <div><span class="pill"><span class="dot"></span>LIVE TODAY · 🇵🇭 PH-BUILT</span></div>
+    <h1>Your front office<br><span class="glow-cyan">never sleeps.</span></h1>
+    <p class="sub"><b>Sofia answers every call 24/7</b> — Taglish or English, po at opo included.
+       The moment a caller is a buyer, she hands the lead to <b>Johnny</b>, who follows
+       up until YES while you run the business.</p>
+    <div class="chips">
+      <span class="chip">✓ <b>0</b>&nbsp;missed calls</span>
+      <span class="chip">✓ Instant buyer handoff</span>
+      <span class="chip">✓ One managed front office</span>
+    </div>
+  </div>
+  <div class="visual">
+    <div class="flowcard">
+      <div class="fstep"><div class="fico">📞</div><div><h3>Sofia answers</h3><p>&ldquo;Magandang umaga po!&rdquo; — 24/7, in your shop's name</p></div></div>
+      <div class="fstep gold"><div class="fico">🤝</div><div><h3>Buyer detected</h3><p>Instant handoff — name, business, what they need</p></div></div>
+      <div class="fstep violet"><div class="fico">💼</div><div><h3>Johnny closes</h3><p>Demo → quote → follow-up hanggang YES</p></div></div>
+      <div class="fstep green"><div class="fico">📈</div><div><h3>You close the loop</h3><p>Every lead, task &amp; draft in one Deal Room</p></div></div>
+    </div>
+  </div>
+  <div class="bottombar">
+    <span class="brandlock"><img src="../logo.jpg" alt="">RM QUE AI AUTOBOTS</span>
+    <span style="flex:1"></span>
+    <span>From ₱2,500/mo</span>
+    <span class="cta">💬 @johnny_outbot</span>
+  </div>
+</div>
+
+<!-- ═══ FACEBOOK 1200×630 ═══ -->
+<div class="card" id="facebook">
+  <div><span class="pill"><span class="dot"></span>🇵🇭 PARA SA NEGOSYO MO</span></div>
+  <h1>Missed call = <span class="glow-gold">miss na sale.</span></h1>
+  <p class="sub">Si <b>Sofia</b> sumasagot ng telepono mo 24/7 — kahit 2am, kahit Sunday, kahit brownout.
+     Kapag buyer ang tumawag, <b>pasa agad kay Johnny</b> — siya na ang magfo-follow up hanggang YES.
+     Ikaw, bantay ng Deal Room na lang.</p>
+  <div class="chips">
+    <span class="chip">📞 Walang naiwang ring</span>
+    <span class="chip">🤝 Auto-handoff kay Johnny</span>
+    <span class="chip">📈 Leads, hindi lang tawag</span>
+  </div>
+  <div class="bottombar">
+    <span class="brandlock"><img src="../logo.jpg" alt="">RM QUE AI AUTOBOTS</span>
+    <span style="flex:1"></span>
+    <span>From ₱2,500/mo</span>
+    <span class="cta">💬 Chat @johnny_outbot</span>
+  </div>
+</div>
+
+<!-- ═══ INSTAGRAM 1080×1350 ═══ -->
+<div class="card" id="instagram">
+  <div class="top">
+    <img src="../agent-avatar.png" alt="">
+    <span>RM QUE ⚡ AI AUTOBOTS</span>
+  </div>
+  <div>
+    <span class="pill"><span class="dot"></span>THE FRONT OFFICE TANDEM · 🇵🇭</span>
+    <h1><span class="row glow-cyan">SOFIA answers.</span><span class="row glow-gold">JOHNNY closes.</span></h1>
+    <div class="tandem-tag">Dalawang AI agents. Isang front office. Walang missed sale.</div>
+  </div>
+  <div class="advs">
+    <div class="adv"><div class="ico">📞</div><div>24/7 ang telepono mo<small>Taglish o English — kahit 2am, kahit Sunday, kahit brownout</small></div></div>
+    <div class="adv"><div class="ico">🤝</div><div>Buyer tumawag? Auto-handoff<small>Sofia passes the lead to Johnny in seconds</small></div></div>
+    <div class="adv"><div class="ico">💬</div><div>Follow-up hanggang YES<small>Demo → quote → setup, sa Telegram &amp; Messenger</small></div></div>
+    <div class="adv"><div class="ico">📈</div><div>Ikaw, bosing na lang<small>Every lead, task &amp; draft — nakita mo sa Deal Room</small></div></div>
+  </div>
+  <div class="price">FROM ₱2,500/MO · MANAGED</div>
+  <div class="cta">💬 CHAT @JOHNNY_OUTBOT</div>
+  <div class="site">agents.rmqueonlinebusiness.com/tandem</div>
+</div>
+
+</body>
+</html>
