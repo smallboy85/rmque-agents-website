@@ -98,7 +98,7 @@ CSS = """  /* ── self-hosted fonts (absolute paths — subpages live one dir
           --violet:#b79cff; --amber:#ffb454; --line:rgba(148,184,255,.18); --radius:22px;
           --ac:var(--cyan); --ac2:var(--violet); --text:var(--ink); --green:var(--teal) }
   * { box-sizing:border-box }
-  html { scroll-behavior:smooth }
+  html { scroll-behavior:smooth; background-color:#050d1f; color-scheme:dark }
   body { margin:0;
          background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 46%,var(--bg) 100%);
          color:var(--ink);
