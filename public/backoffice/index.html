@@ -36,26 +36,36 @@
           --violet:#b79cff; --amber:#ffb454; --line:rgba(148,184,255,.18); --radius:22px;
           --ac:var(--cyan); --ac2:var(--violet); --text:var(--ink); --green:var(--teal) }
   * { box-sizing:border-box }
-  html { scroll-behavior:smooth }
+  html { scroll-behavior:smooth; background-color:#050d1f; color-scheme:dark }
   body { margin:0;
-         background:
-           radial-gradient(900px 520px at 85% -80px, rgba(63,217,246,.16), transparent 60%),
-           radial-gradient(760px 500px at -10% 34%, rgba(255,214,10,.09), transparent 60%),
-           linear-gradient(180deg,var(--bg) 0%,var(--bg2) 46%,var(--bg) 100%);
-         background-size:160% 160%; color:var(--ink);
+         background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 46%,var(--bg) 100%);
+         color:var(--ink);
          font:16px/1.6 "Public Sans",system-ui,sans-serif;
-         -webkit-font-smoothing:antialiased;
-         animation:aurora 22s ease-in-out infinite }
+         -webkit-font-smoothing:antialiased }
+  /* aurora glow lives on its own fixed, GPU-composited layer and drifts via transform —
+     animating background-position on <body> repainted the whole page every frame (scroll jank) */
+  body::before { content:""; position:fixed; inset:-15%; z-index:-1; pointer-events:none;
+         background:
+           radial-gradient(900px 520px at 80% 4%, rgba(63,217,246,.16), transparent 60%),
+           radial-gradient(760px 500px at 4% 40%, rgba(255,214,10,.09), transparent 60%);
+         will-change:transform; animation:aurora 22s ease-in-out infinite }
   h1, h2, h3 { font-family:"Bricolage Grotesque","Public Sans",sans-serif;
                letter-spacing:-.01em; line-height:1.08 }
   /* ── motion — 100% CSS, zero JS ── */
-  @keyframes aurora { 0%,100% { background-position:0% 0%,100% 0% } 50% { background-position:45% 35%,55% 45% } }
+  @keyframes aurora { 0%,100% { transform:translate3d(0,0,0) } 50% { transform:translate3d(-6%,5%,0) } }
   @keyframes float-y { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-10px) } }
   @keyframes orbit { to { transform:rotate(360deg) } }
-  @keyframes livepulse { 0%,100% { box-shadow:0 0 0 0 rgba(46,230,168,0) } 50% { box-shadow:0 0 14px 2px rgba(46,230,168,.35) } }
+  /* pulse glows fade a pre-drawn shadow layer's opacity (composited) instead of animating box-shadow (repaint) */
+  @keyframes livepulse { 0%,100% { opacity:0 } 50% { opacity:1 } }
+  .pill.live::after, .pill.new::after, .vid-label i::after, .dash-bar .dot::after {
+          content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+          box-shadow:0 0 14px 2px rgba(46,230,168,.35); opacity:0;
+          animation:livepulse 2.6s ease-in-out infinite }
+  .pill.new::after { animation-duration:2.4s }
+  .dash-bar .dot::after { animation-duration:2.4s }
   @keyframes ticker { to { transform:translateX(-50%) } }
   @keyframes scan { 0% { transform:translateY(-12vh); opacity:0 } 10% { opacity:1 } 90% { opacity:1 } 100% { transform:translateY(112vh); opacity:0 } }
-  @keyframes gridmove { to { background-position:0 44px,0 44px } }
+  @keyframes gridmove { to { transform:translate3d(0,44px,0) } }
   @keyframes shimmer { to { background-position:200% center } }
   .scan { position:fixed; left:0; right:0; top:0; height:90px; pointer-events:none; z-index:99;
           background:linear-gradient(to bottom, transparent, rgba(63,217,246,.05) 45%,
@@ -66,7 +76,7 @@
   /* nav — floating glass pill (Muse) */
   nav { position:sticky; top:10px; z-index:50; margin-top:12px; background:transparent; border:none }
   nav .wrap { display:flex; align-items:center; justify-content:space-between; gap:6px;
-              background:rgba(8,20,43,.86); backdrop-filter:blur(14px);
+              background:rgba(8,20,43,.95);
               border:1px solid var(--line); border-radius:999px; padding:7px 8px 7px 18px; min-height:58px }
   .brand { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.02em;
            color:var(--ink); text-decoration:none; font-size:15px; white-space:nowrap;
@@ -99,13 +109,16 @@
   .hero-btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap }
   .hero-trust { color:var(--faint); font-size:13px; margin:16px auto 0; letter-spacing:.02em }
   .hero-floor { position:absolute; left:-25%; right:-25%; bottom:-60px; height:300px; pointer-events:none;
+                overflow:hidden;
+                transform:perspective(420px) rotateX(62deg); transform-origin:50% 0;
+                -webkit-mask-image:linear-gradient(to bottom,transparent,#000 35%,transparent 96%);
+                mask-image:linear-gradient(to bottom,transparent,#000 35%,transparent 96%) }
+  /* the grid slides one tile via transform inside the static mask — no per-frame repaint */
+  .hero-floor::before { content:""; position:absolute; left:0; right:0; top:-44px; bottom:0;
                 background-image:linear-gradient(rgba(63,217,246,.14) 1px,transparent 1px),
                                  linear-gradient(90deg,rgba(63,217,246,.14) 1px,transparent 1px);
                 background-size:44px 44px;
-                transform:perspective(420px) rotateX(62deg); transform-origin:50% 0;
-                -webkit-mask-image:linear-gradient(to bottom,transparent,#000 35%,transparent 96%);
-                mask-image:linear-gradient(to bottom,transparent,#000 35%,transparent 96%);
-                animation:gridmove 1.6s linear infinite }
+                will-change:transform; animation:gridmove 1.6s linear infinite }
   .hero-logo { width:96px; height:96px; border-radius:24px; display:block; margin:0 auto 14px;
                box-shadow:0 0 26px rgba(63,217,246,.35), 0 0 64px rgba(183,156,255,.28) }
   .hero-logo-wrap { position:relative; width:96px; margin:0 auto 14px; animation:float-y 5s ease-in-out infinite }
@@ -120,8 +133,8 @@
   .vid-label { display:inline-flex; align-items:center; gap:8px; margin:26px auto 0; padding:7px 16px;
                border:1px solid rgba(46,230,168,.45); border-radius:999px; background:rgba(46,230,168,.08);
                color:var(--teal); font-size:12.5px; font-weight:800; letter-spacing:.06em }
-  .vid-label i { width:8px; height:8px; border-radius:50%; background:var(--teal); box-shadow:0 0 8px var(--teal);
-                 animation:livepulse 2.6s ease-in-out infinite; flex-shrink:0 }
+  .vid-label i { position:relative; width:8px; height:8px; border-radius:50%; background:var(--teal);
+                 box-shadow:0 0 8px var(--teal); flex-shrink:0 }
   .vid-scene { position:relative; max-width:720px; margin:16px auto 0; padding:0 10px }
   .vid-float { position:relative; animation:vidfloat 22s ease-in-out infinite }
   .vid-float::before { content:""; position:absolute; inset:-56px -50px; z-index:-1; border-radius:50%;
@@ -163,10 +176,7 @@
                           radial-gradient(55% 65% at 10% 78%,rgba(183,156,255,.16),transparent 72%),
                           radial-gradient(60% 70% at 88% 74%,rgba(63,217,246,.16),transparent 72%),
                           linear-gradient(118deg,transparent 30%,rgba(160,190,255,.08) 42%,rgba(183,156,255,.13) 50%,rgba(63,217,246,.10) 57%,rgba(160,190,255,.06) 66%,transparent 78%),
-                          linear-gradient(180deg,#08142b,#050d1f);
-                        animation:cosdrift 30s ease-in-out infinite alternate }
-  @keyframes cosdrift { from { background-position:0 0,0 0,0 0,0 0,0 0,0 0,0 0 }
-                        to { background-position:0 0,56px -26px,-46px 22px,30px -16px,-20px 14px,12px -8px,0 0 } }
+                          linear-gradient(180deg,#08142b,#050d1f) }
   /* dense tiled starfield — twinkles AND drifts slowly across the hero (feather-masked, no edges) */
   header.hero::after { content:""; position:absolute; inset:0; z-index:-1;
                        -webkit-mask-image:radial-gradient(ellipse 105% 88% at 50% 44%,#000 62%,transparent 98%);
@@ -186,9 +196,8 @@
                          radial-gradient(8px 8px at 68% 78%,rgba(210,190,255,.18),transparent 60%),
                          radial-gradient(6px 6px at 86% 34%,rgba(255,255,255,.16),transparent 60%);
                        background-size:210px 170px;
-                       animation:startwinkle 4.5s ease-in-out infinite, stardrift 80s linear infinite }
+                       will-change:opacity; animation:startwinkle 4.5s ease-in-out infinite }
   @keyframes startwinkle { 0%,100% { opacity:.55 } 50% { opacity:1 } }
-  @keyframes stardrift { from { background-position:0 0 } to { background-position:210px -170px } }
   .vid-cap { font:600 15px/1.6 "Public Sans",system-ui,sans-serif; color:var(--muted);
              letter-spacing:.02em; margin:14px auto 0; text-align:center }
   .vid-cap .cap-glow { background:linear-gradient(90deg,var(--cyan),var(--violet),var(--cyan));
@@ -225,14 +234,11 @@
             box-shadow:0 0 18px rgba(63,217,246,.25), 0 0 46px rgba(63,217,246,.12), 0 16px 40px rgba(0,0,0,.45) }
   .p-card:hover::before { opacity:1 }
   .pill { position:absolute; top:-12px; right:18px; font-size:11px; font-weight:800; padding:4px 12px; border-radius:999px }
-  .pill.live { background:rgba(46,230,168,.15); border:1px solid rgba(46,230,168,.55); color:var(--teal);
-            animation:livepulse 2.6s ease-in-out infinite }
+  .pill.live { background:rgba(46,230,168,.15); border:1px solid rgba(46,230,168,.55); color:var(--teal) }
   .pill.soon { background:rgba(183,156,255,.16); border:1px solid rgba(183,156,255,.6); color:var(--violet) }
   .pill.custom { background:rgba(63,217,246,.14); border:1px solid rgba(63,217,246,.55); color:var(--cyan) }
   .pill.new { top:-12px; right:56px; background:rgba(46,230,168,.18); border:1px solid rgba(46,230,168,.65);
-              color:var(--teal); animation:newpulse 2.4s ease-in-out infinite }
-  @keyframes newpulse { 0%,100% { box-shadow:0 0 0 0 rgba(46,230,168,.35) }
-                        50% { box-shadow:0 0 14px 2px rgba(46,230,168,.35) } }
+              color:var(--teal) }
   .p-price { font-weight:800; font-size:13px; letter-spacing:.4px; color:var(--teal); margin-top:8px;
              font-variant-numeric:tabular-nums }
   .p-head { display:flex; align-items:center; gap:12px; margin-bottom:2px }
@@ -290,8 +296,8 @@
           box-shadow:0 18px 50px rgba(0,0,0,.45); max-width:860px; margin:0 auto }
   .dash-bar { display:flex; align-items:center; gap:9px; padding:12px 16px; background:rgba(5,13,31,.55);
           border-bottom:1px solid var(--line); font-size:12.5px; font-weight:800; letter-spacing:.06em; color:var(--muted) }
-  .dash-bar .dot { width:9px; height:9px; border-radius:50%; background:var(--teal); box-shadow:0 0 8px var(--teal);
-          animation:livepulse 2.4s ease-in-out infinite; flex-shrink:0 }
+  .dash-bar .dot { position:relative; width:9px; height:9px; border-radius:50%; background:var(--teal);
+          box-shadow:0 0 8px var(--teal); flex-shrink:0 }
   .dash-bar em { margin-left:auto; font-style:normal; font-weight:600; color:var(--cyan) }
   .dash-body { padding:18px; display:grid; gap:14px }
   .dash-tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px }
